@@ -30,6 +30,12 @@ app.use("/api/admin", adminRoutes);
 
 app.use(errorHandler);
 
-app.listen(config.port, () => {
-  console.log(`Server listening on http://localhost:${config.port}`);
-});
+// Vercel imports the Express app as a serverless function.
+// Keep the listener for local development only.
+if (!process.env.VERCEL) {
+  app.listen(config.port, () => {
+    console.log(`Server listening on http://localhost:${config.port}`);
+  });
+}
+
+export default app;
